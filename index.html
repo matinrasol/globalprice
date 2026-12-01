@@ -102,18 +102,29 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
   <span class="muted" style="font-size:12px" data-en="USD unless stated" data-fa="همه قیمت‌ها به دلار مگر آنکه خلافش ذکر شود">همه قیمت‌ها به دلار مگر آنکه خلافش ذکر شود</span>
  </div>
 
+ <section class="panel" style="margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <div>
+   <b data-en="Tehran free-market USD rate" data-fa="نرخ دلار بازار آزاد تهران">نرخ دلار بازار آزاد تهران</b>
+   <p data-en="Used automatically to show approximate Toman equivalents beside market prices." data-fa="برای نمایش خودکار معادل تومانی کنار قیمت‌های بازار استفاده می‌شود.">برای نمایش خودکار معادل تومانی کنار قیمت‌های بازار استفاده می‌شود.</p>
+  </div>
+  <div style="text-align:end">
+   <strong id="usdTomanDisplay" style="font-size:22px;color:var(--gold)">در حال دریافت…</strong>
+   <div id="rateNote" class="status">منبع: NerkhAra · به‌روزرسانی تقریبی هر ۱۰ دقیقه</div>
+  </div>
+ </section>
+
  <div class="grid" id="marketGrid">
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">Au</span><div><div data-en="Gold spot" data-fa="طلای نقدی">طلای نقدی</div><div class="symbol">XAU / USD</div></div></div><span class="pending status" id="goldBadge">در حال اتصال…</span></div>
-   <div class="price" id="goldPrice">—</div><div class="status" id="goldMeta">دلار به‌ازای هر اونس تروا</div>
+   <div class="price" id="goldPrice">—</div><div class="status toman-price" id="goldToman">معادل تومان: —</div><div class="status" id="goldMeta">دلار به‌ازای هر اونس تروا</div>
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">Ag</span><div><div data-en="Silver spot" data-fa="نقره نقدی">نقره نقدی</div><div class="symbol">XAG / USD</div></div></div><span class="pending status" id="silverBadge">در حال اتصال…</span></div>
-   <div class="price" id="silverPrice">—</div><div class="status" id="silverMeta">دلار به‌ازای هر اونس تروا</div>
+   <div class="price" id="silverPrice">—</div><div class="status toman-price" id="silverToman">معادل تومان: —</div><div class="status" id="silverMeta">دلار به‌ازای هر اونس تروا</div>
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">Br</span><div><div data-en="Brent crude" data-fa="نفت برنت">نفت برنت</div><div class="symbol">BRENT / USD / barrel</div></div></div><span class="pending status" id="brentBadge">در حال اتصال…</span></div>
-   <div class="price" id="brentPrice">—</div><div class="status" id="brentMeta">دلار به‌ازای هر بشکه · به‌روزرسانی ساعتی</div>
+   <div class="price" id="brentPrice">—</div><div class="status toman-price" id="brentToman">معادل تومان: —</div><div class="status" id="brentMeta">دلار به‌ازای هر بشکه · به‌روزرسانی ساعتی</div>
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">S&P</span><div><div>S&amp;P 500</div><div class="symbol">SPX</div></div></div><span class="pending status" data-en="Source needed" data-fa="نیازمند منبع">نیازمند منبع</span></div>
@@ -125,24 +136,24 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">₿</span><div><div data-en="Bitcoin" data-fa="بیت‌کوین">بیت‌کوین</div><div class="symbol">BTC / USD</div></div></div><span class="live status" id="btcBadge">● API</span></div>
-   <div class="price" id="btcPrice">—</div><div class="status" id="btcMeta">CoinGecko</div>
+   <div class="price" id="btcPrice">—</div><div class="status toman-price" id="btcToman">معادل تومان: —</div><div class="status" id="btcMeta">CoinGecko</div>
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">Ξ</span><div><div data-en="Ethereum" data-fa="اتریوم">اتریوم</div><div class="symbol">ETH / USD</div></div></div><span class="live status" id="ethBadge">● API</span></div>
-   <div class="price" id="ethPrice">—</div><div class="status" id="ethMeta">CoinGecko</div>
+   <div class="price" id="ethPrice">—</div><div class="status toman-price" id="ethToman">معادل تومان: —</div><div class="status" id="ethMeta">CoinGecko</div>
   </article>
   <article class="panel market">
    <div class="market-top"><div class="asset"><span class="coin">◎</span><div><div data-en="Solana" data-fa="سولانا">سولانا</div><div class="symbol">SOL / USD</div></div></div><span class="live status" id="solBadge">● API</span></div>
-   <div class="price" id="solPrice">—</div><div class="status" id="solMeta">CoinGecko</div>
+   <div class="price" id="solPrice">—</div><div class="status toman-price" id="solToman">معادل تومان: —</div><div class="status" id="solMeta">CoinGecko</div>
   </article>
  </div>
 
  <div class="content" style="margin-top:18px">
   <section class="panel" id="currencies">
    <h3 data-en="Currency reference rates" data-fa="نرخ مرجع ارزها">نرخ مرجع ارزها</h3>
-   <p data-en="Latest available daily reference rates, not live trading quotes." data-fa="آخرین نرخ‌های مرجع روزانه؛ نه قیمت لحظه‌ای معاملات.">آخرین نرخ‌های مرجع روزانه؛ نه قیمت لحظه‌ای معاملات.</p>
+   <p data-en="Latest available daily reference rates, not live trading quotes." data-fa="آخرین نرخ‌های مرجع روزانه؛ نه قیمت لحظه‌ای معاملات. معادل تومان با نرخ دلاری که وارد می‌کنی محاسبه می‌شود.">آخرین نرخ‌های مرجع روزانه؛ نه قیمت لحظه‌ای معاملات. معادل تومان با نرخ دلاری که وارد می‌کنی محاسبه می‌شود.</p>
    <input class="search" id="filter" placeholder="جست‌وجوی ارز / Search currency" aria-label="Search currencies">
-   <table class="table"><thead><tr><th data-en="Currency" data-fa="ارز">ارز</th><th data-en="Per 1 USD" data-fa="برای ۱ دلار">برای ۱ دلار</th><th data-en="Rate date" data-fa="تاریخ نرخ">تاریخ نرخ</th></tr></thead><tbody id="fxRows"><tr><td colspan="3" class="muted">در حال دریافت نرخ‌ها…</td></tr></tbody></table>
+   <table class="table"><thead><tr><th data-en="Currency" data-fa="ارز">ارز</th><th data-en="Per 1 USD" data-fa="برای ۱ دلار">برای ۱ دلار</th><th data-en="Toman per unit" data-fa="تومان برای هر واحد">تومان برای هر واحد</th><th data-en="Rate date" data-fa="تاریخ نرخ">تاریخ نرخ</th></tr></thead><tbody id="fxRows"><tr><td colspan="4" class="muted">در حال دریافت نرخ‌ها…</td></tr></tbody></table>
   </section>
   <section class="panel" id="about">
    <h3 data-en="Built for clarity" data-fa="شفافیت در اولویت است">شفافیت در اولویت است</h3>
@@ -169,6 +180,8 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 32px;color:var(--muted);fon
 const $ = id => document.getElementById(id);
 let language = 'fa';
 let fxData = [];
+let usdTomanRate = 0;
+const usdPrices = {};
 
 const fmt = n => new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US', {
  maximumFractionDigits: n < 1 ? 5 : 2
@@ -179,6 +192,56 @@ function setText(id, value) {
  if (el) el.textContent = value;
 }
 
+function tomanNumber(value) {
+ return new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US', {
+  maximumFractionDigits: 0
+ }).format(Math.round(value));
+}
+function renderToman(id) {
+ const el = $(id + 'Toman');
+ if (!el) return;
+ const usd = usdPrices[id];
+ if (!usdTomanRate || !Number.isFinite(usd)) {
+  el.textContent = language === 'fa' ? 'معادل تومانی: —' : 'Toman equivalent: —';
+  return;
+ }
+ el.textContent = (language === 'fa' ? '≈ ' : '≈ ') +
+  tomanNumber(usd * usdTomanRate) +
+  (language === 'fa' ? ' تومان' : ' Toman');
+}
+function setUsdPrice(id, value) {
+ usdPrices[id] = value;
+ setText(id + 'Price', '$' + fmt(value));
+ renderToman(id);
+}
+async function loadTomanRate() {
+ try {
+  const response = await fetch('https://nerkhara.com/api/v1/latest/usd.json', {cache:'no-store'});
+  if (!response.ok) throw new Error('USD rate HTTP ' + response.status);
+  const data = await response.json();
+  const item = data.item || data;
+  if (typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price <= 0) {
+   throw new Error('Invalid USD/Toman rate');
+  }
+  usdTomanRate = item.price;
+  setText('usdTomanDisplay', tomanNumber(usdTomanRate) + (language === 'fa' ? ' تومان' : ' Toman'));
+  const stamp = timeLabel(item.updated_utc || data.generated_utc);
+  setText('rateNote',
+   (language === 'fa' ? 'منبع: NerkhAra · بازار آزاد · ' : 'Source: NerkhAra · free market · ') +
+   (stamp || (language === 'fa' ? 'آخرین داده موجود' : 'latest available data'))
+  );
+  Object.keys(usdPrices).forEach(renderToman);
+  renderFx();
+ } catch (error) {
+  usdTomanRate = 0;
+  setText('usdTomanDisplay', '—');
+  setText('rateNote', language === 'fa'
+   ? 'دریافت نرخ دلار ناموفق بود؛ معادل‌های تومانی موقتاً نمایش داده نمی‌شوند.'
+   : 'Could not load USD rate; Toman equivalents are temporarily unavailable.');
+  Object.keys(usdPrices).forEach(renderToman);
+  renderFx();
+ }
+}
 function timeLabel(value) {
  if (!value) return '';
  const date = new Date(value);
@@ -217,7 +280,7 @@ async function loadCrypto() {
 
   [['btc','bitcoin'],['eth','ethereum'],['sol','solana']].forEach(([key, id]) => {
    if (!data[id] || typeof data[id].usd !== 'number') throw new Error('Missing crypto data');
-   setText(key + 'Price', '$' + fmt(data[id].usd));
+   setUsdPrice(key, data[id].usd);
    if ($(key + 'Top')) setText(key + 'Top', '$' + fmt(data[id].usd));
    const change = data[id].usd_24h_change;
    const changeText = Number.isFinite(change) ? `${change >= 0 ? '+' : ''}${fmt(change)}% · 24h` : 'CoinGecko · USD';
@@ -240,7 +303,7 @@ async function loadMetal(id, symbol) {
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const data = await response.json();
   if (typeof data.price !== 'number' || !Number.isFinite(data.price)) throw new Error('Invalid price');
-  setText(id + 'Price', '$' + fmt(data.price));
+  setUsdPrice(id, data.price);
   setConnected(
    id,
    data.updatedAt,
@@ -259,7 +322,7 @@ async function loadBrent() {
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const data = await response.json();
   if (typeof data.price !== 'number' || !Number.isFinite(data.price)) throw new Error('Invalid price');
-  setText('brentPrice', '$' + fmt(data.price));
+  setUsdPrice('brent', data.price);
   setConnected(
    'brent',
    data.timestamp,
@@ -292,7 +355,7 @@ async function loadFx() {
    setText('fxState', 'Frankfurter · ' + eur.date);
   }
  } catch (error) {
-  $('fxRows').innerHTML = '<tr><td colspan="3" class="muted">' +
+  $('fxRows').innerHTML = '<tr><td colspan="4" class="muted">' +
    (language === 'fa' ? 'نرخ مرجع در دسترس نیست.' : 'Reference rates unavailable.') +
    '</td></tr>';
   setText('fxState', language === 'fa' ? 'ناموجود' : 'Unavailable');
@@ -303,8 +366,8 @@ function renderFx() {
  const query = $('filter').value.toLowerCase();
  const rows = fxData.filter(item => (item.code + ' ' + item.name).toLowerCase().includes(query));
  $('fxRows').innerHTML = rows.map(item =>
-  `<tr><td><b>${item.code}</b> <span class="muted">${item.name}</span></td><td>${fmt(item.rate)}</td><td>${item.date}</td></tr>`
- ).join('') || `<tr><td colspan="3">${language === 'fa' ? 'موردی پیدا نشد' : 'No matches'}</td></tr>`;
+  `<tr><td><b>${item.code}</b> <span class="muted">${item.name}</span></td><td>${fmt(item.rate)}</td><td>${usdTomanRate ? new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US', {maximumFractionDigits:0}).format(usdTomanRate / item.rate) : '—'}</td><td>${item.date}</td></tr>`
+ ).join('') || `<tr><td colspan="4">${language === 'fa' ? 'موردی پیدا نشد' : 'No matches'}</td></tr>`;
 }
 
 function updateTime() {
@@ -317,7 +380,7 @@ function updateTime() {
 async function refresh() {
  setText('lastUpdate', language === 'fa' ? 'در حال دریافت داده…' : 'Fetching available data…');
  await Promise.all([
-  loadCrypto(), loadFx(),
+  loadCrypto(), loadFx(), loadTomanRate(),
   loadMetal('gold','XAU'),
   loadMetal('silver','XAG'),
   loadBrent()
@@ -338,6 +401,7 @@ $('lang').addEventListener('click', () => {
  });
  $('filter').placeholder = language === 'fa' ? 'جست‌وجوی ارز / Search currency' : 'Search currency / جست‌وجوی ارز';
  renderFx();
+ Object.keys(usdPrices).forEach(renderToman);
  updateTime();
 });
 
