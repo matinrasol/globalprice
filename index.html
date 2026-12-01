@@ -11,7 +11,16 @@
 .wrap{max-width:1180px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:5;background:#080d18ed;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
 .top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;white-space:nowrap}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#f5d98f,#b98231);display:grid;place-items:center;color:#172033}.brand span:last-child span{color:var(--gold)}
 nav{display:flex;gap:20px;color:var(--muted);font-size:13px}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--gold)}
-.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#111c30;color:var(--text);border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit}.btn.primary{background:var(--gold);border-color:var(--gold);color:#182033;font-weight:800}
+.actions{display:flex;gap:8px}
+.gold-mini{display:flex;flex-direction:column;gap:0;padding:5px 10px;border:1px solid #665331;background:#211d16;border-radius:10px;min-width:132px;line-height:1.45}
+.gold-mini small{font-size:10px;color:var(--muted)}
+.gold-mini strong{font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
+.gold-mini em{font-size:10px;color:#d8c49a;font-style:normal}
+.chart-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chart-tools select{background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit}
+.chart-box{height:300px;position:relative;margin-top:12px}
+@media(max-width:800px){.gold-mini{min-width:112px;padding:4px 7px}.gold-mini strong{font-size:12px}.gold-mini small,.gold-mini em{font-size:9px}}
+@media(max-width:520px){.top{gap:7px}.gold-mini{min-width:94px}.gold-mini strong{font-size:11px}.gold-mini small{font-size:8px}.gold-mini em{font-size:8px}}.btn{border:1px solid var(--line);background:#111c30;color:var(--text);border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit}.btn.primary{background:var(--gold);border-color:var(--gold);color:#182033;font-weight:800}
 main{padding:30px 0 60px}.hero{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:16px 0 24px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:680px}.updated{color:var(--muted);font-size:12px;white-space:nowrap}
 .panel,.tile{background:linear-gradient(145deg,#15233b,#101a2d);border:1px solid var(--line);border-radius:16px}.panel{padding:17px}.tile{padding:15px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 13px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.market{min-height:136px}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.asset{display:flex;align-items:center;gap:9px;font-weight:800}.coin{width:36px;height:36px;border-radius:11px;background:#263650;color:var(--gold);display:grid;place-items:center;font-weight:900}.sub{font-size:11px;color:var(--muted)}.price{font-size:23px;font-weight:900;margin:12px 0 1px;font-variant-numeric:tabular-nums}.toman{color:var(--gold);font-size:14px;font-weight:700}.meta{font-size:11px;color:var(--muted);margin-top:5px}.status{font-size:11px;color:var(--green)}.status.bad{color:var(--red)}.status.stale{color:var(--gold)}
@@ -27,6 +36,7 @@ footer{border-top:1px solid #ffffff12;color:var(--muted);font-size:11px;padding:
 <header><div class="wrap top">
  <a class="brand" href="#"><span class="logo">GP</span><span>Global<span>Price</span></span></a>
  <nav><a href="#iran">بازار ایران</a><a href="#coins">سکه</a><a href="#fx">ارزها</a><a href="#world">بازار جهانی</a></nav>
+ <div class="gold-mini"><small>اونس جهانی طلا</small><strong id="topXau">—</strong><em id="topXauToman">معادل تومان: —</em></div>
  <div class="actions"><button class="btn" id="lang">English</button><button class="btn primary" id="refresh">↻ به‌روزرسانی</button></div>
 </div></header>
 <main class="wrap">
@@ -58,6 +68,24 @@ footer{border-top:1px solid #ffffff12;color:var(--muted);font-size:11px;padding:
  <div class="section-head" id="fx"><div><h2>ارزهای پرکاربرد</h2><p>نرخ بازار آزاد ایران، به تومان</p></div></div>
  <section class="panel table-wrap"><table class="table"><thead><tr><th>ارز</th><th>قیمت</th><th>تغییر ۲۴ ساعته</th><th>آخرین به‌روزرسانی</th></tr></thead><tbody id="fxRows"><tr><td colspan="4">در حال دریافت…</td></tr></tbody></table></section>
 
+ <div class="section-head" id="charts"><div><h2>نمودار تغییرات بازار</h2><p>روند تاریخی واقعی؛ هر نقطه مطابق آرشیو منبع داده است</p></div></div>
+ <section class="panel">
+  <div class="chart-tools">
+   <label for="chartSymbol" class="sub">نمایش نمودار:</label>
+   <select id="chartSymbol">
+    <option value="gold-18k">طلای ۱۸ عیار · هر گرم</option>
+    <option value="gold-mesghal">مثقال طلا</option>
+    <option value="usd">دلار آزاد</option>
+    <option value="coin-emami">سکه امامی</option>
+    <option value="xau">اونس جهانی طلا</option>
+   </select>
+   <label for="chartPeriod" class="sub">بازه:</label>
+   <select id="chartPeriod"><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option></select>
+   <span class="sub" id="chartStatus">در حال دریافت تاریخچه…</span>
+  </div>
+  <div class="chart-box"><canvas id="marketChart" aria-label="نمودار تاریخی قیمت بازار"></canvas></div>
+ </section>
+
  <div class="section-head" id="world"><div><h2>بازارهای جهانی و رمزارز</h2><p>قیمت‌های جهانی به دلار؛ معادل تومانی رمزارزها در صورت ارائه منبع</p></div></div>
  <div class="grid">
   <article class="panel market"><div class="topline"><div class="asset"><span class="coin">Au</span><div>اونس جهانی طلا<div class="sub">XAU / USD · هر اونس تروا</div></div></div><span class="status" id="s-xau">در حال اتصال…</span></div><div class="price" id="v-xau">—</div><div class="toman" id="t-xau">—</div><div class="meta" id="m-xau"></div></article>
@@ -71,6 +99,7 @@ footer{border-top:1px solid #ffffff12;color:var(--muted);font-size:11px;padding:
  <div class="note"><b>درباره داده‌ها:</b> نرخ‌های داخلی از NerkhAra و بر اساس بازار آزاد تهران دریافت می‌شوند؛ این نرخ‌ها نرخ رسمی بانک مرکزی نیستند. منبع داده هر کارت و زمان آخرین دریافت نمایش داده می‌شود. داده‌ها ممکن است با تأخیر همراه باشند و برای معامله تضمین‌شده نیستند.</div>
 </main>
 <footer class="wrap"><span>© 2026 GlobalPrice · داشبورد بازار ایران</span><span>منبع داده: <a href="https://nerkhara.com/" target="_blank" rel="noopener" style="color:var(--gold)">NerkhAra</a> · به‌روزرسانی منبع تقریباً هر ۱۰ دقیقه</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 const API='https://nerkhara.com/api/v1/latest.json';
 const $=id=>document.getElementById(id);
@@ -93,6 +122,10 @@ function setLocal(id,item){
 }
 function setWorld(id,item,usdToToman){
  if(!item||typeof item.price!=='number'){setStatus(id,'داده موجود نیست','bad');return;}
+ if(id==='xau'){
+  $('topXau').textContent=usd(item.price);
+  $('topXauToman').textContent=usdToToman?'≈ '+number(item.price*usdToToman)+' تومان':'معادل تومان: —';
+ }
  $('v-'+id).textContent=usd(item.price);
  $('t-'+id).textContent=usdToToman?'≈ '+number(item.price*usdToToman)+' تومان':'معادل تومان: —';
  $('m-'+id).textContent='منبع: NerkhAra · '+stamp(item.updated_utc);
@@ -134,8 +167,64 @@ async function refresh(){
   document.querySelectorAll('.status').forEach(e=>{if(e.textContent.includes('در حال اتصال')){e.textContent='عدم اتصال';e.className='status bad';}});
  }
 }
+
+let marketChart=null;
+const chartNames={'gold-18k':'طلای ۱۸ عیار (تومان/گرم)','gold-mesghal':'مثقال طلا (تومان)','usd':'دلار آزاد (تومان)','coin-emami':'سکه امامی (تومان)','xau':'اونس جهانی طلا (دلار)'};
+function extractHistory(payload){
+ const candidates=[];
+ function walk(node){
+  if(!node)return;
+  if(Array.isArray(node)){
+   if(node.length && node.some(v=>v&&typeof v==='object')) candidates.push(node);
+   node.forEach(walk);
+  }else if(typeof node==='object'){
+   Object.values(node).forEach(walk);
+  }
+ }
+ walk(payload);
+ for(const arr of candidates){
+  const points=arr.map(v=>{
+   if(!v||typeof v!=='object')return null;
+   const date=v.date||v.day||v.recorded_at||v.timestamp||v.t||v.updated_utc;
+   const price=Number(v.price??v.close??v.value??v.rate);
+   return date&&Number.isFinite(price)?{date:String(date),price}:null;
+  }).filter(Boolean);
+  if(points.length>1)return points;
+ }
+ return [];
+}
+async function loadChart(){
+ const id=$('chartSymbol').value, days=Number($('chartPeriod').value);
+ $('chartStatus').textContent='در حال دریافت تاریخچه…';
+ try{
+  const response=await fetch('https://nerkhara.com/api/v1/history/'+encodeURIComponent(id)+'.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  let points=extractHistory(payload);
+  if(!points.length)throw new Error('فرمت تاریخچه قابل شناسایی نیست');
+  points=points.slice(-days);
+  const labels=points.map(p=>p.date.slice(0,10));
+  const values=points.map(p=>p.price);
+  if(typeof Chart==='undefined')throw new Error('کتابخانه نمودار بارگذاری نشد');
+  if(marketChart)marketChart.destroy();
+  marketChart=new Chart($('marketChart'),{
+   type:'line',
+   data:{labels,datasets:[{label:chartNames[id]||id,data:values,borderColor:'#f2c66d',backgroundColor:'rgba(242,198,109,.12)',fill:true,tension:.28,pointRadius:0,pointHoverRadius:4,borderWidth:2}]},
+   options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},
+    plugins:{legend:{labels:{color:'#edf3ff',font:{family:'Tahoma'}}},tooltip:{callbacks:{label:ctx=>number(ctx.parsed.y)+(id==='xau'?' دلار':' تومان')}}},
+    scales:{x:{ticks:{color:'#91a0b8',maxTicksLimit:7},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#91a0b8',callback:v=>new Intl.NumberFormat('fa-IR',{notation:'compact',maximumFractionDigits:1}).format(v)},grid:{color:'rgba(255,255,255,.07)'}}}}
+  });
+  $('chartStatus').textContent=points.length+' نقطه تاریخی · منبع: NerkhAra';
+ }catch(err){
+  $('chartStatus').textContent='تاریخچه فعلاً در دسترس نیست؛ کمی بعد دوباره امتحان کن.';
+  if(marketChart){marketChart.destroy();marketChart=null;}
+ }
+}
+$('chartSymbol').addEventListener('change',loadChart);
+$('chartPeriod').addEventListener('change',loadChart);
+
 $('refresh').addEventListener('click',refresh);
 $('lang').addEventListener('click',()=>alert('نسخه فارسی در حال حاضر نسخه اصلی داشبورد ایران است. نسخه انگلیسی در به‌روزرسانی بعدی اضافه می‌شود.'));
-refresh();setInterval(refresh,600000);
+refresh();loadChart();setInterval(refresh,600000);
 </script>
 </body></html>
